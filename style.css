@@ -910,10 +910,10 @@ main{flex:1;display:flex;flex-direction:column;outline:none}
 
 /* Present the two entry points together. Keep each stage readable on its own. */
 .grants{padding-block:clamp(44px,4.7vw,78px) clamp(40px,4.5vw,76px)}
-.funding-intro,.funding-example{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.55vw,26px)}
+.funding-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.55vw,26px)}
 .funding-intro{align-items:center;margin-bottom:clamp(35px,3.55vw,56px)}
 .funding-intro h1{font:700 clamp(39px,4.88vw,75px)/1.015 var(--head);letter-spacing:-.05em}
-.funding-intro p,.funding-example p{font-size:clamp(17px,1.4vw,22px);line-height:1.49;letter-spacing:-.025em;color:var(--soft);text-wrap:pretty}
+.funding-intro p{font-size:clamp(17px,1.4vw,22px);line-height:1.49;letter-spacing:-.025em;color:var(--soft);text-wrap:pretty}
 .funding-intro p{max-width:25em;font-size:clamp(17px,1.48vw,23px)}
 .grant-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.55vw,26px)}
 .funding-phase{--phase-pad:clamp(27px,3vw,48px);display:flex;flex-direction:column;padding:var(--phase-pad);padding-bottom:calc(var(--phase-pad) - 7px);border-radius:clamp(18px,1.6vw,26px)}
@@ -929,24 +929,14 @@ main{flex:1;display:flex;flex-direction:column;outline:none}
 .funding-action{margin-top:auto;align-self:flex-start;min-height:46px;display:inline-flex;align-items:center;gap:.72em;color:var(--accent);font-weight:635;letter-spacing:-.03em;line-height:1.23;font-size:clamp(17px,1.38vw,21px)}
 .funding-action svg{width:1.22em;height:1.22em;stroke-width:2}
 .funding-action:focus-visible{outline-color:var(--accent)}
-.funding-example{margin-top:clamp(46px,5.25vw,82px);align-items:start}
-.funding-example h2{font-size:clamp(28px,2.8vw,45px);line-height:1.14;letter-spacing:-.04em}
-.funding-example p{max-width:30em}
-.funding-example a{display:inline-flex;align-items:center;justify-content:flex-start;gap:.5em;min-height:44px;margin-top:.64em;font-size:clamp(16px,1.22vw,20px);font-weight:600;color:#0c7061;line-height:1.25}
-.funding-example a svg{width:1.14em;height:1.14em;stroke-width:2.1}
 .small-panel .funding-reply{min-height:0;display:block;padding-right:15px;margin:10px 0 0}
 .small-panel .funding-reply h2{font-size:clamp(32px,4vw,44px);text-wrap:balance}
-@media(prefers-reduced-motion:no-preference){
- .funding-example a svg{transition:transform .23s var(--hover),color .2s}
-}
 @media(hover:hover) and (pointer:fine){
- .funding-example a:hover{color:var(--sea);text-decoration:underline;text-underline-offset:.22em}
  .funding-action:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.23em}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .funding-action svg{transition:transform .21s var(--hover)}
  .funding-action:hover svg{transform:translateX(.24em)}
- .funding-example a:hover svg{transform:translate(2px,-2px)}
 }
 @supports(grid-template-rows:subgrid){
  @media(min-width:761px){
@@ -964,17 +954,15 @@ main{flex:1;display:flex;flex-direction:column;outline:none}
 }
 @media(max-width:760px){
  .grants{padding-block:clamp(32px,8.2vw,45px) 34px}
- .funding-intro,.grant-panel,.funding-example{grid-template-columns:minmax(0,1fr)}
+ .funding-intro,.grant-panel{grid-template-columns:minmax(0,1fr)}
  .funding-intro{gap:19px;margin-bottom:28px}
  .funding-intro h1{font-size:clamp(31px,9.25vw,61px);letter-spacing:-.043em;line-height:1.05}
- .funding-intro p,.funding-example p{font-size:clamp(16px,3.82vw,19px);max-width:33em}
+ .funding-intro p{font-size:clamp(16px,3.82vw,19px);max-width:33em}
  .funding-phase{--phase-pad:clamp(21px,5.7vw,36px);padding-top:calc(var(--phase-pad) + 4px)}
  .funding-phase h2{font-size:clamp(26px,6.7vw,35px)}
  .funding-phase ul{margin:20px 0 13px}
  .funding-phase li{font-size:clamp(16px,3.75vw,18px);line-height:1.46}
  .funding-phase li+li{padding-top:.9em;margin-top:.9em}
- .funding-example{gap:16px;margin-top:40px}
- .funding-example h2{font-size:clamp(28px,7.25vw,39px)}
  .small-panel .funding-reply{padding-right:16px;margin:10px 0 0}
  .small-panel .funding-reply h2{font-size:clamp(27px,7.3vw,36px)}
 }

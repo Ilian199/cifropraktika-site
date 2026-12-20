@@ -240,11 +240,6 @@ const grantContacts={
   invite:'Скажите, готовите ли вы заявку или уже получили грант. Опишите задачу и ближайший срок, чтобы я мог предложить следующий шаг.'
  }
 };
-$('.funding-example a').onclick=e=>{
- if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
- e.preventDefault();
- visit('archive')
-};
 function contact(id=''){
  const topic=serviceContacts[id]||grantContacts[id]||(!id&&currentPage==='grants'?grantContacts['grant-general']:null),project=cases[id];
  const reason=topic?topic.subject:project?'Обсудить проект «'+project[0].replace('«','„').replace('»','“')+'»':'Обсудить проект';
