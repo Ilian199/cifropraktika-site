@@ -5,7 +5,58 @@ const panel=$('#panel'),content=$('#dialog-body');
 const icon=n=>'<svg aria-hidden="true"><use href="#'+n+'"/></svg>';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const fine=matchMedia('(hover:hover) and (pointer:fine)');
-const rootTitle=document.title;
+// Derive the deployment path from the shared script, even when a deep URL opens first.
+const mount=new URL('.',document.currentScript.src).pathname.slice(0,-1);
+const routePath=()=>location.pathname.slice(mount.length)||'/';
+// Resolve links before pushState changes the document's base URL.
+for(const node of all('a[href^="."],img[src^="."],link[rel="icon"]')){
+ const attr=node.hasAttribute('src')?'src':'href';
+ node.setAttribute(attr,new URL(node[attr]).pathname)
+}
+if(location.hostname==='ilian199.github.io'){
+ const robots=document.createElement('meta');
+ robots.name='robots';robots.content='noindex, follow';document.head.appendChild(robots)
+}
+const sitePages={"/":["ЦифроПрактика · Ваша команда разработки","Создадим онлайн-сервис с нуля или доработаем существующий. Начать можно с короткого описания задачи.","https://ilianpopov.ru/assets/share.jpg","Главная страница ЦифроПрактики с четырьмя клавишами навигации"],"/projects/":["Проекты команды · ЦифроПрактика","Разработка для ПетрГУ, молодёжных организаций и Управления по молодёжной политике Карелии. Посмотрите примеры работы сервисов на тестовых данных.","https://ilianpopov.ru/assets/share/projects.jpg","Проекты команды · ЦифроПрактика"],"/services/":["Услуги разработки · ЦифроПрактика","Сайты, чат-боты, приложения, интеграции и поддержка. Обсудим задачу, предложим состав первой версии и оценим сроки и стоимость.","https://ilianpopov.ru/assets/share/services.jpg","Услуги разработки · ЦифроПрактика"],"/team/":["О команде · ЦифроПрактика","Илиан Попов и Матвей Анисимов. Как команда из Петрозаводского государственного университета разрабатывает и поддерживает цифровые сервисы.","https://ilianpopov.ru/assets/share/team.jpg","О команде · ЦифроПрактика"],"/grants/":["Разработка для грантовых команд · ЦифроПрактика","До подачи заявки подготовим описание сервиса, этапы и расчёт стоимости. После победы запустим проект и передадим документы для отчёта.","https://ilianpopov.ru/assets/share/grants.jpg","Разработка для грантовых команд · ЦифроПрактика"],"/services/web/":["Сайты и веб-сервисы · ЦифроПрактика","Разработка сайтов, каталогов и личных кабинетов. Подключим регистрацию и оплату, настроим панель управления ценами и расписанием.","https://ilianpopov.ru/assets/share/services-web.jpg","Сайты и веб-сервисы · ЦифроПрактика"],"/services/bots/":["Разработка чат-ботов · ЦифроПрактика","Боты для Telegram, MAX и ВКонтакте. Настроим запись, оплату, рассылку напоминаний, согласование документов и обмен данными с CRM.","https://ilianpopov.ru/assets/share/services-bots.jpg","Разработка чат-ботов · ЦифроПрактика"],"/services/apps/":["Разработка приложений · ЦифроПрактика","Приложения для смартфонов, браузеров и мессенджеров. Личные кабинеты, курсы, заказы и инструменты для работы сотрудников.","https://ilianpopov.ru/assets/share/services-apps.jpg","Разработка приложений · ЦифроПрактика"],"/services/automation/":["Автоматизация и внедрение ИИ · ЦифроПрактика","Свяжем сайт, почту и CRM, настроим автоматические отчёты и поиск по базе знаний. Поможем извлекать данные из документов.","https://ilianpopov.ru/assets/share/services-automation.jpg","Автоматизация и внедрение ИИ · ЦифроПрактика"],"/services/support/":["Поддержка и доработка сервисов · ЦифроПрактика","Добавим функции в действующий сервис, исправим ошибки и ускорим загрузку. Настроим резервное копирование и уведомления о сбоях.","https://ilianpopov.ru/assets/share/services-support.jpg","Поддержка и доработка сервисов · ЦифроПрактика"],"/projects/archive/":["Взгляд из прошлого · ЦифроПрактика","Фотоархив профкома ПетрГУ. Архив можно листать по десятилетиям. Если год съёмки неизвестен, достаточно ввести в поиске имя человека или название события.","https://ilianpopov.ru/assets/share/projects-archive.jpg","Взгляд из прошлого · ЦифроПрактика"],"/projects/grants/":["Грантпоиск · ЦифроПрактика","Собственный сервис «ЦифроПрактики». Сервис отбирает грантовые проекты, которым нужна разработка, и помогает найти контакты организаторов.","https://ilianpopov.ru/assets/share/projects-grants.jpg","Грантпоиск · ЦифроПрактика"],"/projects/timez/":["Таймз · ЦифроПрактика","Танцевальный коллектив ПетрГУ. Руководитель выбирает даты в календаре и получает список мероприятий. Сервис подсчитывает выступления и награды каждой команды.","https://ilianpopov.ru/assets/share/projects-timez.jpg","Таймз · ЦифроПрактика"],"/projects/inventory/":["Инвентарь ППОО · ЦифроПрактика","Профком ПетрГУ. Организатор видит, сколько микрофонов и стоек свободно на дату концерта. Профком отмечает выдачу и видит, что ещё нужно вернуть.","https://ilianpopov.ru/assets/share/projects-inventory.jpg","Инвентарь ППОО · ЦифроПрактика"],"/projects/walls/":["Чистые стены · ЦифроПрактика","Управление по молодёжной политике Карелии. Житель присылает фото и адрес. Бот ведёт список надписей, которые нужно закрасить, и сообщает жителю, когда работа выполнена.","https://ilianpopov.ru/assets/share/projects-walls.jpg","Чистые стены · ЦифроПрактика"],"/projects/shoots/":["Съёмки «Морошки» · ЦифроПрактика","Медиакоманда «Морошка». Сервис делит заявку на фото и видео между двумя исполнителями. Фотографу отводится три дня, оператору — семь. Воскресенья не учитываются.","https://ilianpopov.ru/assets/share/projects-shoots.jpg","Съёмки «Морошки» · ЦифроПрактика"],"/projects/booking/":["Смена · ЦифроПрактика","Молодёжный центр «Смена» · Пилот. Организатор выбирает оборудование на нужную дату и получает код заявки. Сотрудник видит, что выдать и когда ждать возврата.","https://ilianpopov.ru/assets/share/projects-booking.jpg","Смена · ЦифроПрактика"],"/projects/press/":["Материалы «Морошки» · ЦифроПрактика","Медиакоманда «Морошка». Редактор отмечает, кто написал текст, сделал фотографии и подготовил вёрстку. В конце месяца он выгружает в Excel отчёт по всей команде.","https://ilianpopov.ru/assets/share/projects-press.jpg","Материалы «Морошки» · ЦифроПрактика"],"/projects/technicians/":["Заявки техников ППОО · ЦифроПрактика","Техническая команда профкома ПетрГУ. Скрипт проверяет сообщения ВКонтакте раз в пять минут. Заявку на звук, свет и видео он разбирает по направлениям и заносит каждую задачу в отдельную строку таблицы.","https://ilianpopov.ru/assets/share/projects-technicians.jpg","Заявки техников ППОО · ЦифроПрактика"],"/projects/laundry/":["Прачечная · ЦифроПрактика","Общежитие № 4 · ПетрГУ. Старосты задают расписание, а студенты выбирают свободную машину и время с телефона. После отмены место снова доступно для записи.","https://ilianpopov.ru/assets/share/projects-laundry.jpg","Прачечная · ЦифроПрактика"]};
+// No third-party request until a counter belonging to this domain is supplied.
+let lastView='';
+const counterId=Number(document.querySelector('meta[name="metrika-id"]')?.content);
+const enabled=Number.isSafeInteger(counterId)&&counterId>0&&location.origin==='https://ilianpopov.ru';
+function send(...args){
+ if(!enabled)return;
+ try{window.ym(counterId,...args)}catch{}
+}
+if(enabled){
+ try{
+  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+  window.ym.l=Date.now();
+  const script=document.createElement('script');
+  script.src='https://mc.yandex.ru/metrika/tag.js?id='+counterId;
+  script.async=true;
+  document.head.append(script);
+  send('init',{defer:true,webvisor:false,clickmap:false,trackLinks:false,trackHash:false,accurateTrackBounce:true})
+ }catch{}
+}
+function trackPage(path,title){
+ if(lastView===path)return;
+ const referer=lastView?location.origin+lastView:document.referrer;
+ const url=new URL(path,location.origin);
+ if(!lastView)for(const [key,value] of new URLSearchParams(location.search)){
+  if(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'].includes(key))url.searchParams.set(key,value)
+ }
+ lastView=path;
+ send('hit',url.href,{title,referer})
+}
+function goal(event,source){
+ send('reachGoal',event,{page:location.pathname,source})
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('.contact-line a, .footbar a');
+ if(!link)return;
+ const channel=link.protocol==='mailto:'?'email':link.hostname==='t.me'?'telegram':'vk';
+ goal('contact_'+channel,link.closest('footer')?'footer':'dialog')
+},true);
+
 let currentPage='', pendingKey;
 const main=$('#main'),keysBack=$('.bar .keys-back');
 document.addEventListener('keydown',e=>{
@@ -34,7 +85,7 @@ for(const k of all('[data-key]')){
   }
   pendingKey=setTimeout(()=>{
    pendingKey=null;
-   if(currentPage==='top'&&!panel.open)location.hash=k.hash
+   if(currentPage==='top'&&!panel.open)navigate(k.pathname)
   },reduced.matches?0:105);
  };
  k.onpointerenter=e=>{
@@ -72,7 +123,8 @@ const mark=()=>{
  activeStrip.style.clipPath='inset(0 '+right+'px 0 '+left+'px round 40px)';
  [...activeStrip.children].forEach((label,i)=>{label.style.width=widths[i]+'px'});
 };
-new ResizeObserver(mark).observe(filters);
+if('ResizeObserver' in window)new ResizeObserver(mark).observe(filters);
+else addEventListener('resize',mark);
 mark();document.fonts.ready.then(()=>{mark();filters.classList.add('ready')});
 function filter(f){
  const old={app:'Приложения',web:'Сайты',bot:'Боты'};
@@ -95,7 +147,7 @@ function filter(f){
 }
 all('[data-filter]').forEach(btn=>btn.onclick=()=>{
  filter(btn.dataset.filter);
- history.replaceState(null,'','#projects'+(btn.dataset.filter==='all'?'':'/'+btn.dataset.filter));
+ history.replaceState(null,'',mount+'/projects/'+(btn.dataset.filter==='all'?'':'?filter='+btn.dataset.filter));
 });
 
 const mail='ilian27808pop@gmail.com';
@@ -198,15 +250,15 @@ function show(markup,style){
 }
 function cleanup(){
  if(panel.open)return;
- updateTitle();
+ syncPage();
  content.replaceChildren();active='';backToCase=null;
  if(origin&&origin.isConnected&&origin!==document.body)origin.focus({preventScroll:true});
  origin=null
 }
 function close(){
- if(active&&location.hash.startsWith('#project/')){
+ if(active&&routePath()==='/projects/'+active+'/'){
   if(history.state?.portfolio){history.back();return}
-  history.replaceState(null,'','#projects');
+  history.replaceState(null,'',mount+'/projects/');
   origin=$('[data-case="'+active+'"]');
   route();return
  }
@@ -225,6 +277,7 @@ async function copy(text,button,status){
  }
  status.textContent=copied?'Скопировано':text;
  if(copied){
+  if(button.closest('.contact-line'))goal('contact_copy',button.closest('.contact-line').classList[1]);
   if(!button.dataset.original)button.dataset.original=button.innerHTML;
   button.innerHTML=icon('check');clearTimeout(button._timer);
   button._timer=setTimeout(()=>{button.innerHTML=button.dataset.original;if(status.textContent==='Скопировано')status.textContent=''},1600)
@@ -261,7 +314,7 @@ function contact(id=''){
  const lines=[
   {kind:'tg',label:'Написать в Telegram',address:'@truecompadre',copyLabel:'Скопировать имя в Telegram',href:'https://t.me/truecompadre?text='+encodeURIComponent(message)},
   {kind:'email',label:'Почта',address:mail,copyLabel:'Скопировать адрес почты',href:'mailto:'+mail+'?subject='+encodeURIComponent(reason)+'&body='+encodeURIComponent(message)},
-  {kind:'vk',label:'ВКонтакте',address:'ЦифроПрактика',copyLabel:'Скопировать ссылку на сообщество',href:'https://vk.com/cifropraktika_petrsu'}
+  {kind:'vk',label:'ВКонтакте',address:'ЦифроПрактика',copyLabel:'Скопировать ссылку на сообщество',href:'https://vk.me/cifropraktika_petrsu'}
  ];
  const channels=lines.map(({kind,label,address,href,copyLabel})=>`
   <div class="contact-line via-${kind}">
@@ -284,15 +337,18 @@ function contact(id=''){
   ${active?'<button class="return-case">'+icon('prev')+project[0]+'</button>':''}
   <div class="contact-intro${topic?' funding-reply':''}">
    <h2 id="dialog-title">${topic?topic.heading:'Обсудим<br>проект?'}</h2>
-   ${topic?'':'<img src="assets/contact.webp" alt="" width="850" height="629" draggable="false">'}
+   ${topic?'':'<img src="'+mount+'/assets/contact.webp" alt="" width="850" height="629" draggable="false">'}
   </div>
   <p class="blurb">Я <strong>Илиан Попов</strong>, руковожу «ЦифроПрактикой». ${invite}</p>
   <div class="contact-lines">${channels}</div>
   <p role="status" id="feedback"></p>`, 'small-panel');
+ goal('contact_open',id||currentPage);
  if(active)$('.return-case').onclick=backToCase;
  all('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,b,$('#feedback')));
 }
-all('[data-contact]').forEach(b=>b.onclick=()=>contact(b.dataset.contact));
+all('[data-contact]').forEach(b=>b.onclick=e=>{
+ e.preventDefault();contact(b.dataset.contact)
+});
 
 const years=[
  ['1950-03','Карельские делегаты на Всемирном фестивале молодёжи и студентов в Москве, 1957 год.'],
@@ -302,7 +358,7 @@ const years=[
  ['1990-02','Митинг у главного корпуса университета за строительство студенческого общежития.']
 ];
 function archive(el){
- const source=i=>'assets/'+years[i][0]+'.webp';
+ const source=i=>mount+'/assets/'+years[i][0]+'.webp';
  el.innerHTML='<figure class="arch-view" aria-live="polite"><img alt="" width="1000" height="712"><figcaption></figcaption></figure><div class="timeline" role="group" aria-label="Выберите десятилетие">'+years.map(([file],i)=>'<button type="button" data-year="'+i+'"><img src="'+source(i)+'" alt="" width="100" height="68">'+file.slice(0,4)+'-е</button>').join('')+'</div>';
  const update=i=>{
   const img=$('.arch-view img',el);
@@ -316,7 +372,7 @@ const saved=new Set();
 function grants(el){
  const rows=[['Музей в телефоне','Сайт','Сделать аудиогид для выставки'],['Экотропы Карелии','Карта','Показать остановки на маршруте'],['Навигатор волонтёра','Бот','Принять заявки на участие']];
  let tab='Все';
- el.innerHTML='<div class="finder"><h3><img src="assets/grant.svg" width="32" height="32" alt="">Поиск проектов</h3><div class="demo-actions" role="group" aria-label="Задачи">'+['Все','Сайт','Карта','Бот','Сохранённые'].map(n=>'<button type="button" data-mode-filter="'+n+'">'+(n==='Сохранённые'?icon('save'):'')+n+'</button>').join('')+'</div><div class="examples" aria-live="polite"></div><p class="note">Учебные заявки. Закладки хранятся до закрытия страницы.</p></div>';
+ el.innerHTML='<div class="finder"><h3><img src="'+mount+'/assets/grant.svg" width="32" height="32" alt="">Поиск проектов</h3><div class="demo-actions" role="group" aria-label="Задачи">'+['Все','Сайт','Карта','Бот','Сохранённые'].map(n=>'<button type="button" data-mode-filter="'+n+'">'+(n==='Сохранённые'?icon('save'):'')+n+'</button>').join('')+'</div><div class="examples" aria-live="polite"></div><p class="note">Учебные заявки. Закладки хранятся до закрытия страницы.</p></div>';
  function redraw(){
   all('[data-mode-filter]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modeFilter===tab)));
   const html=rows.map(([title,type,desc],i)=>{
@@ -358,7 +414,7 @@ function booking(el){
  book()
 }
 function walls(el){
- const photo='<div class="demo-photo"><img src="assets/wall-detail.webp" width="1056" height="594" alt="Кирпичная стена рядом с аркой. Надпись размыта."><strong>Улица Примерная, 7</strong><small>У арки во дворе</small></div>';
+ const photo='<div class="demo-photo"><img src="'+mount+'/assets/wall-detail.webp" width="1056" height="594" alt="Кирпичная стена рядом с аркой. Надпись размыта."><strong>Улица Примерная, 7</strong><small>У арки во дворе</small></div>';
  const views=[
  ['Житель','Проверьте адрес и фото',photo,'Направить','right'],
  ['Рабочая группа','Заявка № 42 в работе',photo,'Надпись закрашена','check'],
@@ -394,7 +450,7 @@ function timez(el){
  }
  function award(i){
   const [date,title,group,place,nomination]=events[i];
-  previewBlock(el,'Таймз · '+date+' апреля',title,`<div class="diploma" role="status"><img src="assets/cp-star.webp" alt="" width="60" height="60"><b>${place}</b><span>${nomination}</span><strong>«Таймз» · ${group}</strong></div>`,'К выступлениям','redo');
+  previewBlock(el,'Таймз · '+date+' апреля',title,`<div class="diploma" role="status"><img src="${mount}/assets/cp-star.webp" alt="" width="60" height="60"><b>${place}</b><span>${nomination}</span><strong>«Таймз» · ${group}</strong></div>`,'К выступлениям','redo');
   $('.go',el).onclick=calendar;
  }
  calendar();
@@ -480,7 +536,7 @@ function laundry(el){
  }
  function confirmTime(i,confirmed=false){
   const t=times[Math.floor(i/2)],machine=i%2+1;
-  previewBlock(el,'Общежитие № 4',confirmed?'Вы записаны':'Подтвердить запись?',`<div class="laundry-receipt" role="status"><img class="washer-shot" src="assets/washer-detail.webp" alt="" width="76" height="81"><span>Машина ${machine}<small>${days[day]}, ${t}</small></span></div>${confirmed?'<p class="context-line">В демо эта запись видна только вам.</p>':''}`,confirmed?'Отменить запись':'Записаться',confirmed?'redo':'check');
+  previewBlock(el,'Общежитие № 4',confirmed?'Вы записаны':'Подтвердить запись?',`<div class="laundry-receipt" role="status"><img class="washer-shot" src="${mount}/assets/washer-detail.webp" alt="" width="76" height="81"><span>Машина ${machine}<small>${days[day]}, ${t}</small></span></div>${confirmed?'<p class="context-line">В демо эта запись видна только вам.</p>':''}`,confirmed?'Отменить запись':'Записаться',confirmed?'redo':'check');
   $('.go',el).onclick=()=>confirmed?schedule(true):confirmTime(i,true);
   if(!confirmed){
    $('.example',el).insertAdjacentHTML('beforeend','<button class="edit-time">Выбрать другое время</button>');
@@ -496,21 +552,21 @@ function openCase(key,from){
  const next=list[(list.indexOf(key)+1)%list.length];
  const published=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
  active=key;backToCase=null;
- document.title=title+' · ЦифроПрактика';
- show('<div class="project" data-work="'+key+'"><div class="project-top"><button class="all-projects">Все проекты</button><div class="share-actions"><span role="status"></span>'+(published?'<button class="share-link">'+icon('copy')+'Скопировать ссылку</button>':'')+'</div></div><div class="spread"><div class="project-info"><h2 id="dialog-title">'+title+'</h2><p class="kind">'+kind+'</p><h3 class="outcome">'+outcome+'</h3><p class="blurb">'+desc+'</p><dl class="stack"><dt>Технологии</dt><dd>'+stack+'</dd></dl></div><div class="stage" data-mode="'+key+'"><div class="demo" data-mode="'+key+'"></div></div><div class="demobar"><button class="pill primary">Хочу похожий проект '+icon('out')+'</button></div></div><div class="project-end"><span>Следующий проект</span><a class="next-case" href="#project/'+next+'">'+cases[next][0]+icon('right')+'</a></div></div>','showcase');
+ syncPage();
+ show('<div class="project" data-work="'+key+'"><div class="project-top"><button class="all-projects">Все проекты</button><div class="share-actions"><span role="status"></span>'+(published?'<button class="share-link">'+icon('copy')+'Скопировать ссылку</button>':'')+'</div></div><div class="spread"><div class="project-info"><h2 id="dialog-title">'+title+'</h2><p class="kind">'+kind+'</p><h3 class="outcome">'+outcome+'</h3><p class="blurb">'+desc+'</p><dl class="stack"><dt>Технологии</dt><dd>'+stack+'</dd></dl></div><div class="stage" data-mode="'+key+'"><div class="demo" data-mode="'+key+'"></div></div><div class="demobar"><button class="pill primary">Хочу похожий проект '+icon('out')+'</button></div></div><div class="project-end"><span>Следующий проект</span><a class="next-case" href="'+mount+'/projects/'+next+'/">'+cases[next][0]+icon('right')+'</a></div></div>','showcase');
  const returnLink=keysBack.cloneNode(true);
  returnLink.hidden=false;
  $('.project-top').prepend(returnLink);
  if(currentPage==='projects' && subset.length<ids.length) $('.all-projects').textContent='К подборке';
  $('.all-projects').onclick=()=>{
   if(history.state?.fromPage==='projects'){close();return}
-  history.replaceState(null,'','#projects');route()
+  history.replaceState(null,'',mount+'/projects/');route()
  };
  $('.demobar .primary').onclick=()=>contact(key);
- if(published)$('.share-link').onclick=()=>copy(location.href,$('.share-link'),$('.share-actions span'));
+ if(published)$('.share-link').onclick=()=>copy($('link[rel=canonical]').href,$('.share-link'),$('.share-actions span'));
  $('.next-case').onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();history.replaceState(history.state,'','#project/'+next);openCase(next)
+  e.preventDefault();history.replaceState(history.state,'',mount+'/projects/'+next+'/');openCase(next)
  };
  ({archive,booking,grants,walls,timez,inventory,shoots,press,technicians,laundry})[key]($('.demo'));
  if(from&&!reduced.matches){
@@ -521,13 +577,16 @@ function openCase(key,from){
  }
 }
 function visit(key,from){
- history.pushState({portfolio:true,fromPage:currentPage},'','#project/'+key);
+ history.pushState({portfolio:true,fromPage:currentPage},'',mount+'/projects/'+key+'/');
  openCase(key,from)
 }
 all('[data-case]').forEach(a=>a.onclick=e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();visit(a.dataset.case,$('.art',a));
 });
+all('[data-contact]').forEach(link=>link.addEventListener('keydown',e=>{
+ if(e.key===' '){e.preventDefault();link.click()}
+}));
 const crew=$('.about');
 const chaptersInCrew=all('.chapter button',crew);
 function selectStory(index){
@@ -619,6 +678,7 @@ function presentService(index){
  serviceIndex=index;
  serviceButtons.forEach((button,i)=>{
   const on=i===index;
+  button.removeAttribute('aria-current');
   if(mobile){
    button.setAttribute('aria-expanded',String(on));
   }else{
@@ -663,7 +723,7 @@ function serviceLayout(){
    serviceDeck.append(sheet)
   }
  });
- const unselected=mobile&&(location.hash==='#services'||(currentPage!==''&&currentPage!=='services'));
+ const unselected=mobile&&(routePath()==='/services/'||(currentPage!==''&&currentPage!=='services'));
  presentService(unselected?-1:Math.max(0,serviceIndex));
  if(focused?.closest('.service-sheet'))focused.focus({preventScroll:true})
 }
@@ -672,15 +732,20 @@ function selectService(index){
  const toggle=mobile&&serviceIndex===index;
  presentService(toggle?-1:index);
  // Replacing a choice never adds extra Back steps.
- history.replaceState(null,'',toggle?'#services':'#services/'+serviceButtons[index].dataset.service);
+ history.replaceState(null,'',mount+(toggle?'/services/':'/services/'+serviceButtons[index].dataset.service+'/'));
+ syncPage();
  if(!mobile||toggle)return;
  const button=serviceButtons[index];
  const r=button.getBoundingClientRect(),bottom=serviceSheets[index].getBoundingClientRect().bottom;
  if(r.top<0||bottom>innerHeight-10)button.scrollIntoView({block:'start',behavior:'instant'});
 }
 serviceButtons.forEach((button,index)=>{
- button.onclick=()=>selectService(index);
+ button.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();selectService(index)
+ };
  button.onkeydown=e=>{
+  if(e.key===' '){e.preventDefault();button.click();return}
   if(narrowServices.matches||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const n=serviceButtons.length;
   const target={ArrowDown:(index+1)%n,ArrowUp:(index+n-1)%n,Home:0,End:n-1}[e.key];
@@ -712,10 +777,25 @@ function revealService(key){
  if(narrowServices.matches&&i>=0&&serviceSheets[i].getBoundingClientRect().bottom>innerHeight)serviceButtons[i].scrollIntoView({block:'start',behavior:'instant'})
 }
 
+// Included inside ui.js at build time, after the UI components.
 const pages=new Map(all('main > [data-page]').map(el=>[el.dataset.page,el]));
-function updateTitle(){
- const title=$('.visual .key[href="#'+currentPage+'"] .label');
- document.title=title?title.textContent.trim()+' · ЦифроПрактика':rootTitle
+function navigate(path){
+ history.pushState(null,'',path);
+ route()
+}
+function syncPage(){
+ const path=routePath();
+ const meta=sitePages[path];
+ if(!meta)return;
+ const url='https://ilianpopov.ru'+path;
+ const [title,description,image,alt]=meta;
+ document.title=title;
+ $('link[rel=canonical]').href=url;
+ $('meta[name=description]').content=description;
+ for(const [key,value] of Object.entries({title,description,url,image,'image:alt':alt})){
+  $('meta[property="og:'+key+'"]').content=value
+ }
+ trackPage(path,title)
 }
 function goToPage(page,category){
  const changed=page!==currentPage;
@@ -735,31 +815,51 @@ function goToPage(page,category){
  }
  if(page==='services'&&(changed||category!==serviceButtons[serviceIndex]?.dataset.service))revealService(category);
  if(page==='projects')filter(category);
- updateTitle()
+}
+function resolveLegacy(){
+ const hash=location.hash.match(/^#(top|demo|projects|project|team|services|grants)(?:\/(\w+))?$/);
+ const url=new URL(location.href);
+ if(hash){
+  const [,section,id]=hash;
+  let target=section==='top'?'/':section==='demo'?'/services/':'/'+section+'/';
+  url.searchParams.delete('filter');
+  if(section==='project')target=ids.includes(id)?'/projects/'+id+'/':'/projects/';
+  if(section==='projects'&&id)url.searchParams.set('filter',id);
+  if(section==='services'&&id&&Object.hasOwn(sitePages,'/services/'+id+'/'))target='/services/'+id+'/';
+  url.pathname=mount+target;url.hash=''
+ }
+ url.pathname=url.pathname.replace(/index\.html$/,'');
+ if(url.href!==location.href)history.replaceState(history.state,'',url)
 }
 function route(){
- if(location.hash==='#demo')history.replaceState(null,'','#services');
- const [,section,value]=location.hash.match(/^#(\w+)(?:\/(\w+))?$/)||[];
- if(section==='project'&&!ids.includes(value)){
-  history.replaceState(null,'','#projects');
-  if(panel.open)panel.close();
-  goToPage('projects');return
- }
- if(section==='project'&&ids.includes(value)){
-  if(!currentPage)goToPage('projects');
+ resolveLegacy();
+ const [,section,value]=routePath().split('/');
+ const page=pages.has(section)?section:'top';
+ if(page==='projects'&&ids.includes(value)){
+  if(currentPage!=='projects')goToPage('projects');
   if(active!==value||!panel.open)openCase(value);
-  return
+  syncPage();return
  }
  if(panel.open)panel.close();
- goToPage(pages.has(section)?section:'top',value)
+ goToPage(page,page==='projects'?new URLSearchParams(location.search).get('filter'):value);
+ syncPage()
 }
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ const link=e.target.closest('.brand,.keys-back');
+ if(!link)return;
+ e.preventDefault();
+ if(routePath()==='/'&&!location.hash)window.scrollTo(0,0);
+ else navigate(mount+'/')
+});
 $('.skip').onclick=e=>{e.preventDefault();main.focus()};
 history.scrollRestoration='manual';
-addEventListener('hashchange',route);
-if(!location.hash&&document.body.hasAttribute('data-services'))history.replaceState(null,'','#services');
-if(!location.hash&&document.body.hasAttribute('data-funding'))history.replaceState(null,'','#grants');
-if(!location.hash&&document.body.hasAttribute('data-about'))history.replaceState(null,'','#team');
-if(!location.hash&&document.body.hasAttribute('data-gallery'))history.replaceState(null,'','#projects');
-if(!location.hash&&ids.includes(document.body.dataset.start))history.replaceState(null,'','#project/'+document.body.dataset.start);
+addEventListener('popstate',route);
+addEventListener('hashchange',()=>{if(location.hash)route()});
+const holder=$('.static-art');
+if(holder)$('[data-case="'+holder.dataset.art+'"]').prepend(holder.firstElementChild);
 route();
+document.documentElement.classList.remove('plain');
+$('.plain-project')?.remove();
+
 })();
