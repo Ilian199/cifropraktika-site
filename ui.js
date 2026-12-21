@@ -18,44 +18,107 @@ if(location.hostname==='ilian199.github.io'){
  robots.name='robots';robots.content='noindex, follow';document.head.appendChild(robots)
 }
 const sitePages={"/":["ЦифроПрактика · Ваша команда разработки","Создадим онлайн-сервис с нуля или доработаем существующий. Начать можно с короткого описания задачи.","https://ilianpopov.ru/assets/share.jpg","Главная страница ЦифроПрактики с четырьмя клавишами навигации"],"/projects/":["Проекты команды · ЦифроПрактика","Разработка для ПетрГУ, молодёжных организаций и Управления по молодёжной политике Карелии. Посмотрите примеры работы сервисов на тестовых данных.","https://ilianpopov.ru/assets/share/projects.jpg","Проекты команды · ЦифроПрактика"],"/services/":["Услуги разработки · ЦифроПрактика","Сайты, чат-боты, приложения, интеграции и поддержка. Обсудим задачу, предложим состав первой версии и оценим сроки и стоимость.","https://ilianpopov.ru/assets/share/services.jpg","Услуги разработки · ЦифроПрактика"],"/team/":["О команде · ЦифроПрактика","Илиан Попов и Матвей Анисимов. Как команда из Петрозаводского государственного университета разрабатывает и поддерживает цифровые сервисы.","https://ilianpopov.ru/assets/share/team.jpg","О команде · ЦифроПрактика"],"/grants/":["Разработка для грантовых команд · ЦифроПрактика","До подачи заявки подготовим описание сервиса, этапы и расчёт стоимости. После победы запустим проект и передадим документы для отчёта.","https://ilianpopov.ru/assets/share/grants.jpg","Разработка для грантовых команд · ЦифроПрактика"],"/services/web/":["Сайты и веб-сервисы · ЦифроПрактика","Разработка сайтов, каталогов и личных кабинетов. Подключим регистрацию и оплату, настроим панель управления ценами и расписанием.","https://ilianpopov.ru/assets/share/services-web.jpg","Сайты и веб-сервисы · ЦифроПрактика"],"/services/bots/":["Разработка чат-ботов · ЦифроПрактика","Боты для Telegram, MAX и ВКонтакте. Настроим запись, оплату, рассылку напоминаний, согласование документов и обмен данными с CRM.","https://ilianpopov.ru/assets/share/services-bots.jpg","Разработка чат-ботов · ЦифроПрактика"],"/services/apps/":["Разработка приложений · ЦифроПрактика","Приложения для смартфонов, браузеров и мессенджеров. Личные кабинеты, курсы, заказы и инструменты для работы сотрудников.","https://ilianpopov.ru/assets/share/services-apps.jpg","Разработка приложений · ЦифроПрактика"],"/services/automation/":["Автоматизация и внедрение ИИ · ЦифроПрактика","Свяжем сайт, почту и CRM, настроим автоматические отчёты и поиск по базе знаний. Поможем извлекать данные из документов.","https://ilianpopov.ru/assets/share/services-automation.jpg","Автоматизация и внедрение ИИ · ЦифроПрактика"],"/services/support/":["Поддержка и доработка сервисов · ЦифроПрактика","Добавим функции в действующий сервис, исправим ошибки и ускорим загрузку. Настроим резервное копирование и уведомления о сбоях.","https://ilianpopov.ru/assets/share/services-support.jpg","Поддержка и доработка сервисов · ЦифроПрактика"],"/projects/archive/":["Взгляд из прошлого · ЦифроПрактика","Фотоархив профкома ПетрГУ. Архив можно листать по десятилетиям. Если год съёмки неизвестен, достаточно ввести в поиске имя человека или название события.","https://ilianpopov.ru/assets/share/projects-archive.jpg","Взгляд из прошлого · ЦифроПрактика"],"/projects/grants/":["Грантпоиск · ЦифроПрактика","Собственный сервис «ЦифроПрактики». Сервис отбирает грантовые проекты, которым нужна разработка, и помогает найти контакты организаторов.","https://ilianpopov.ru/assets/share/projects-grants.jpg","Грантпоиск · ЦифроПрактика"],"/projects/timez/":["Таймз · ЦифроПрактика","Танцевальный коллектив ПетрГУ. Руководитель выбирает даты в календаре и получает список мероприятий. Сервис подсчитывает выступления и награды каждой команды.","https://ilianpopov.ru/assets/share/projects-timez.jpg","Таймз · ЦифроПрактика"],"/projects/inventory/":["Инвентарь ППОО · ЦифроПрактика","Профком ПетрГУ. Организатор видит, сколько микрофонов и стоек свободно на дату концерта. Профком отмечает выдачу и видит, что ещё нужно вернуть.","https://ilianpopov.ru/assets/share/projects-inventory.jpg","Инвентарь ППОО · ЦифроПрактика"],"/projects/walls/":["Чистые стены · ЦифроПрактика","Управление по молодёжной политике Карелии. Житель присылает фото и адрес. Бот ведёт список надписей, которые нужно закрасить, и сообщает жителю, когда работа выполнена.","https://ilianpopov.ru/assets/share/projects-walls.jpg","Чистые стены · ЦифроПрактика"],"/projects/shoots/":["Съёмки «Морошки» · ЦифроПрактика","Медиакоманда «Морошка». Сервис делит заявку на фото и видео между двумя исполнителями. Фотографу отводится три дня, оператору — семь. Воскресенья не учитываются.","https://ilianpopov.ru/assets/share/projects-shoots.jpg","Съёмки «Морошки» · ЦифроПрактика"],"/projects/booking/":["Смена · ЦифроПрактика","Молодёжный центр «Смена» · Пилот. Организатор выбирает оборудование на нужную дату и получает код заявки. Сотрудник видит, что выдать и когда ждать возврата.","https://ilianpopov.ru/assets/share/projects-booking.jpg","Смена · ЦифроПрактика"],"/projects/press/":["Материалы «Морошки» · ЦифроПрактика","Медиакоманда «Морошка». Редактор отмечает, кто написал текст, сделал фотографии и подготовил вёрстку. В конце месяца он выгружает в Excel отчёт по всей команде.","https://ilianpopov.ru/assets/share/projects-press.jpg","Материалы «Морошки» · ЦифроПрактика"],"/projects/technicians/":["Заявки техников ППОО · ЦифроПрактика","Техническая команда профкома ПетрГУ. Скрипт проверяет сообщения ВКонтакте раз в пять минут. Заявку на звук, свет и видео он разбирает по направлениям и заносит каждую задачу в отдельную строку таблицы.","https://ilianpopov.ru/assets/share/projects-technicians.jpg","Заявки техников ППОО · ЦифроПрактика"],"/projects/laundry/":["Прачечная · ЦифроПрактика","Общежитие № 4 · ПетрГУ. Старосты задают расписание, а студенты выбирают свободную машину и время с телефона. После отмены место снова доступно для записи.","https://ilianpopov.ru/assets/share/projects-laundry.jpg","Прачечная · ЦифроПрактика"]};
-// No third-party request until a counter belonging to this domain is supplied.
-let lastView='';
-const counterId=Number(document.querySelector('meta[name="metrika-id"]')?.content);
-const enabled=Number.isSafeInteger(counterId)&&counterId>0&&location.origin==='https://ilianpopov.ru';
+// No third-party requests before an explicit choice. Never count GitHub previews.
+const counterId=Number($('meta[name="metrika-id"]')?.content);
+const hasCounter=Number.isSafeInteger(counterId)&&counterId>0&&location.origin==='https://ilianpopov.ru';
+const choiceKey='cp:metrika:v1',choiceTTL=180*24*60*60*1000;
+const choiceBar=$('#analytics-choice'),choiceButton=$('#privacy-options');
+const more=$('#analytics-more'),details=$('#analytics-details');
+let measuring=false,viewPath='',viewTitle='',lastView='',choice=null;
+function savedChoice(){
+ try{
+  const item=JSON.parse(localStorage.getItem(choiceKey));
+  return item&&typeof item.allow==='boolean'&&item.until>Date.now()?item.allow:null
+ }catch{return null}
+}
 function send(...args){
- if(!enabled)return;
+ if(!measuring)return;
  try{window.ym(counterId,...args)}catch{}
 }
-if(enabled){
+function startCounter(){
+ if(!hasCounter||choice!==true||measuring)return;
  try{
   window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
   window.ym.l=Date.now();
   const script=document.createElement('script');
   script.src='https://mc.yandex.ru/metrika/tag.js?id='+counterId;
   script.async=true;
+  script.referrerPolicy='origin';
   document.head.append(script);
-  send('init',{defer:true,webvisor:false,clickmap:false,trackLinks:false,trackHash:false,accurateTrackBounce:true})
- }catch{}
+  measuring=true;
+  send('init',{defer:true,webvisor:false,clickmap:false,trackLinks:false,trackHash:false,accurateTrackBounce:true});
+  if(viewPath)trackPage(viewPath,viewTitle)
+ }catch{measuring=false}
 }
 function trackPage(path,title){
- if(lastView===path)return;
- const referer=lastView?location.origin+lastView:document.referrer;
+ viewPath=path;viewTitle=title;
+ if(!measuring||lastView===path)return;
+ let referer=lastView?location.origin+lastView:'';
+ if(!lastView&&document.referrer){
+  try{const ref=new URL(document.referrer);if(/^https?:$/.test(ref.protocol))referer=ref.origin+'/'}catch{}
+ }
  const url=new URL(path,location.origin);
  if(!lastView)for(const [key,value] of new URLSearchParams(location.search)){
-  if(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'].includes(key))url.searchParams.set(key,value)
+  if(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'].includes(key)&&/^[\p{L}\d ._~-]{1,150}$/u.test(value))url.searchParams.set(key,value)
  }
  lastView=path;
  send('hit',url.href,{title,referer})
 }
 function goal(event,source){
- send('reachGoal',event,{page:location.pathname,source})
+ send('reachGoal',event,{page:viewPath,source})
 }
-document.addEventListener('click',e=>{
- const link=e.target.closest('.contact-line a, .footbar a');
- if(!link)return;
- const channel=link.protocol==='mailto:'?'email':link.hostname==='t.me'?'telegram':'vk';
- goal('contact_'+channel,link.closest('footer')?'footer':'dialog')
-},true);
+function showChoice(show){
+ choiceBar.hidden=!show;
+ choiceButton.setAttribute('aria-expanded',String(show));
+ more.setAttribute('aria-expanded','false');
+ more.textContent='Подробнее';
+ details.hidden=true;
+ $('#analytics-state').textContent=choice===null?'Разрешить cookie Яндекс Метрики?':choice?'Яндекс Метрика включена.':'Яндекс Метрика отключена.';
+ $('#analytics-no').textContent=choice===false?'Без аналитики':choice?'Отключить':'Отказаться';
+ $('#analytics-yes').textContent=choice===true?'Оставить':'Разрешить';
+ choiceBar.scrollTop=0
+}
+function placeChoice(inProject){
+ if(!hasCounter)return;
+ // A direct link to a project opens in a modal. Keep the choice reachable there.
+ if(inProject)panel.append(choiceBar);
+ else if(choiceBar.parentElement===panel)$('footer').after(choiceBar)
+}
+function applyChoice(allow,save){
+ if(save)try{localStorage.setItem(choiceKey,JSON.stringify({allow,until:Date.now()+choiceTTL}))}catch{}
+ choice=allow;
+ showChoice(allow===null);
+ if(allow){startCounter();return}
+ if(measuring){
+  // Unload all timers and listeners, including those managed by the vendor.
+  measuring=false;
+  location.reload()
+ }
+}
+if(hasCounter){
+ choiceButton.hidden=false;
+ choiceButton.onclick=()=>{
+  showChoice(choiceBar.hidden||choice===null);
+  if(!choiceBar.hidden){choiceBar.scrollIntoView({block:'nearest'});more.focus({preventScroll:true})}
+ };
+ more.onclick=()=>{
+  details.hidden=!details.hidden;
+  more.setAttribute('aria-expanded',String(!details.hidden));
+  more.textContent=details.hidden?'Подробнее':'Свернуть';
+  choiceBar.scrollIntoView({block:'nearest'})
+ };
+ $('#analytics-yes').onclick=()=>applyChoice(true,true);
+ $('#analytics-no').onclick=()=>applyChoice(false,true);
+ applyChoice(savedChoice(),false);
+ window.addEventListener('storage',e=>{if(e.key===choiceKey||e.key===null)applyChoice(savedChoice(),false)});
+ window.addEventListener('pageshow',e=>{if(e.persisted)applyChoice(savedChoice(),false)});
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('.contact-line a, .footbar a');
+  if(!link)return;
+  const channel=link.protocol==='mailto:'?'email':link.hostname==='t.me'?'telegram':['vk.com','vk.me'].includes(link.hostname)?'vk':null;
+  if(channel)goal('contact_'+channel,link.closest('footer')?'footer':'dialog')
+ },true)
+}
 
 let currentPage='', pendingKey;
 const main=$('#main'),keysBack=$('.bar .keys-back');
@@ -239,6 +302,7 @@ function show(markup,style){
  hideHint();
  const old=panel.className;
  panel.className=style;
+ placeChoice(style==='showcase');
  content.innerHTML=markup;
  if(!panel.open){
   origin=document.activeElement;
@@ -250,6 +314,7 @@ function show(markup,style){
 }
 function cleanup(){
  if(panel.open)return;
+ placeChoice(false);
  syncPage();
  content.replaceChildren();active='';backToCase=null;
  if(origin&&origin.isConnected&&origin!==document.body)origin.focus({preventScroll:true});
@@ -329,7 +394,7 @@ function contact(id=''){
   const previous=content.firstElementChild;
   previous.remove();
   backToCase=()=>{
-   panel.className='showcase';content.replaceChildren(previous);backToCase=null;panel.scrollTop=scroll;
+   panel.className='showcase';placeChoice(true);content.replaceChildren(previous);backToCase=null;panel.scrollTop=scroll;
    $('.demobar .primary').focus({preventScroll:true});
   }
  }

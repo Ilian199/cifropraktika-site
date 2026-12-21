@@ -1350,6 +1350,33 @@ main{flex:1;display:flex;flex-direction:column;outline:none}
 }
 
 
+/* A non-blocking choice. Both options remain available at narrow widths. */
+#analytics-choice{position:sticky;bottom:0;z-index:12;flex:none;max-height:72svh;overflow:auto;background:white;border-top:1px solid var(--line);box-shadow:0 -6px 28px rgb(28 40 55 / 4%);font-size:14px;line-height:1.5}
+.choice-row{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-block:16px calc(16px + env(safe-area-inset-bottom))}
+.choice-row p{margin:0;max-width:78ch}
+#analytics-state{font-weight:600}
+#analytics-more,#analytics-details a,#privacy-options{color:var(--sea);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#privacy-options{color:var(--soft);font:inherit;letter-spacing:inherit;text-decoration:none;min-height:32px}
+#privacy-options:hover{text-decoration:underline}
+#analytics-details{color:var(--soft)}
+#analytics-details p{margin-top:.75em}
+.choice-actions{display:flex;gap:10px;flex-shrink:0}
+.choice-actions button{font-weight:600;color:var(--ink);text-align:center;border:1px solid var(--line);border-radius:24px;min-height:44px;min-width:122px;padding:9px 16px}
+#analytics-yes{background:var(--mint);border-color:var(--mint)}
+.choice-actions button:hover{border-color:var(--sea)}
+@media(max-width:800px){
+ .choice-row{flex-direction:column;align-items:stretch;gap:12px;padding-block:14px calc(14px + env(safe-area-inset-bottom))}
+ .choice-actions button{flex:1;min-width:0;padding-inline:4px}
+ .footbar div:has(#privacy-options:not([hidden])){gap:10px}
+}
+@media(max-width:355px){.footbar div:has(#privacy-options:not([hidden])){font-size:12px;gap:6px}}
+
+/* On short home screens the notice follows the keys instead of covering them. */
+@media(max-height:770px),(max-width:800px) and (min-width:441px){
+ body[data-view=top]>#analytics-choice{position:relative}
+}
+@media(max-height:510px){#analytics-choice{position:relative}}
+
 /* Real links and server-rendered content remain available when scripts are unavailable. */
 .plain .filters,.plain .id-turn,.plain .id-turn-mark,.plain .chapter button span{display:none}
 .plain .chapter-text[hidden]{display:block!important}

@@ -8,7 +8,7 @@
 <link rel="preload" href="../../assets/onest-700.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="../../assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="icon" href="../../assets/cp.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css?v=4c3bf1d1fb4c">
+<link rel="stylesheet" href="../../style.css?v=be314f3be460">
 <link rel="canonical" href="https://ilianpopov.ru/projects/grants/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ЦифроПрактика">
@@ -365,15 +365,31 @@
 </main>
 <footer id="contact">
  <div class="wrap">
-  <div class="footbar"><span>© ЦифроПрактика</span><div><a href="https://t.me/truecompadre" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/cifropraktika_petrsu" target="_blank" rel="noopener">ВКонтакте</a><a href="mailto:ilian27808pop@gmail.com">Почта</a></div></div>
+  <div class="footbar"><span>© ЦифроПрактика</span><div><a href="https://t.me/truecompadre" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/cifropraktika_petrsu" target="_blank" rel="noopener">ВКонтакте</a><a href="mailto:ilian27808pop@gmail.com">Почта</a><button type="button" id="privacy-options" aria-controls="analytics-choice" aria-expanded="false" hidden="">Cookie</button></div></div>
  </div>
 </footer>
+<aside id="analytics-choice" aria-label="Настройки аналитики" hidden="">
+ <div class="wrap choice-row">
+  <div>
+   <p><span id="analytics-state">Разрешить cookie Яндекс Метрики?</span> Смотрим, какие проекты интересуют посетителей. <button type="button" id="analytics-more" aria-controls="analytics-details" aria-expanded="false">Подробнее</button></p>
+   <div id="analytics-details" hidden="">
+    <p>За сайт отвечает Илиан Попов, «ЦифроПрактика». С вашего разрешения мы передаём ООО «Яндекс» данные для статистики посещений и улучшения сайта. Это адреса просмотренных страниц, источник перехода, клики по контактам, сведения об устройстве и браузере, IP-адрес и идентификаторы cookie. Вебвизор отключён. Содержание переписки мы в Метрику не передаём.</p>
+    <p>Отказ не ограничивает функции сайта. Выбор сохраняется в этом браузере на 180 дней. Изменить его можно в разделе «Cookie» внизу страницы. Отключение останавливает дальнейший сбор. Ранее сохранённые cookie можно удалить в браузере.</p>
+    <p><a href="https://yandex.ru/support/metrica/ru/general/cookie-usage" rel="noreferrer" target="_blank">Сроки хранения cookie</a> · <a href="https://yandex.ru/legal/confidential/ru/" rel="noreferrer" target="_blank">Политика Яндекса</a> · <a href="https://yandex.ru/support/metrica/ru/general/opt-out" rel="noreferrer" target="_blank">Блокировщик Метрики</a> · <a href="mailto:ilian27808pop@gmail.com">Задать вопрос</a></p>
+   </div>
+  </div>
+  <div class="choice-actions">
+   <button type="button" id="analytics-no">Отказаться</button>
+   <button type="button" id="analytics-yes">Разрешить</button>
+  </div>
+ </div>
+</aside>
 <dialog id="panel" aria-labelledby="dialog-title">
  <div class="modal-content">
   <button type="button" class="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"></use></svg></button>
   <div id="dialog-body"></div>
  </div>
 </dialog>
-<script src="../../ui.js?v=09ae2ac99de6"></script>
+<script src="../../ui.js?v=9ff004f40805"></script>
 
 </body></html>
